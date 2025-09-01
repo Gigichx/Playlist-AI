@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playlist Manager AI – Coming Soon</title>
+    <meta name="description"
+        content="L’app che crea playlist perfette con l’IA. Iscriviti alla beta gratuita e scopri nuova musica in 10 secondi." />
+    <meta property="og:title" content="Playlist Manager AI – Coming Soon" />
+    <meta property="og:description"
+        content="L’app che crea playlist perfette con l’IA. Iscriviti alla beta gratuita e scopri nuova musica in 10 secondi." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image"
+        content="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1600&auto=format&fit=crop" />
+    <meta name="theme-color" content="#6d28d9" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white">
+    <!-- Navbar -->
+    <header class="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2">
+            <span
+                class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-purple-600/90 shadow-lg shadow-purple-900/40">
+                🎵
+            </span>
+            <span class="text-lg font-extrabold tracking-tight">Playlist Manager <span
+                    class="text-purple-400">AI</span></span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+            <a href="#features" class="hover:text-white">Funzioni</a>
+            <a href="#demo" class="hover:text-white">Demo</a>
+            <a href="#faq" class="hover:text-white">FAQ</a>
+        </nav>
+        <a href="#signup"
+            class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 transition shadow-lg shadow-purple-900/30 text-sm font-semibold">Partecipa
+            alla Beta</a>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+        <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-purple-700/20 blur-3xl"></div>
+        <div class="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-fuchsia-600/20 blur-3xl"></div>
+
+        <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+            <div>
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+                    La tua prossima playlist
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400">in 10
+                        secondi</span>
+                </h1>
+                <p class="mt-5 text-slate-300 text-lg">
+                    Scrivi il tuo mood o l’attività che stai facendo. L’<strong>IA</strong> genera una playlist perfetta
+                    per te.
+                    Niente più “e adesso cosa ascolto?”.
+                </p>
+                <!-- Signup -->
+                <div id="signup" class="mt-8">
+                    <form id="signupForm" class="flex flex-col sm:flex-row gap-3"
+                        action="https://formspree.io/f/xovnlney" method="POST">
+                        <input type="email" name="email" required placeholder="La tua email"
+                            class="flex-1 px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+                        <button id="signupButton" type="submit"
+                            class="px-5 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-semibold shadow-lg shadow-purple-900/30">
+                            Iscrivimi alla Beta
+                        </button>
+                    </form>
+                    <p class="mt-2 text-xs text-slate-400">Niente spam. Solo inviti e aggiornamenti sul lancio.</p>
+                    <p id="signupMsg" class="mt-3 text-sm"></p>
+                </div>
+
+                <!-- Social proof badges -->
+                <div class="mt-8 flex items-center gap-4 text-xs text-slate-400">
+                    <span
+                        class="inline-flex items-center gap-2 bg-slate-800/70 border border-slate-700 px-3 py-1 rounded-full">⚡️
+                        Veloce</span>
+                    <span
+                        class="inline-flex items-center gap-2 bg-slate-800/70 border border-slate-700 px-3 py-1 rounded-full">🔒
+                        Privacy-first</span>
+                    <span
+                        class="inline-flex items-center gap-2 bg-slate-800/70 border border-slate-700 px-3 py-1 rounded-full">🎧
+                        Per studio, gym, chill</span>
+                </div>
+            </div>
+
+            <!-- Visual -->
+            <div id="demo" class="relative">
+                <div class="rounded-3xl bg-slate-800/70 border border-slate-700 p-4 md:p-6 shadow-2xl">
+                    <div class="h-8 w-3/4 bg-slate-700 rounded-xl mb-4"></div>
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <div class="h-24 rounded-2xl bg-slate-700"></div>
+                        <div class="h-24 rounded-2xl bg-slate-700"></div>
+                        <div class="h-24 rounded-2xl bg-slate-700"></div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="h-12 rounded-xl bg-slate-700"></div>
+                        <div class="h-12 rounded-xl bg-slate-700"></div>
+                        <div class="h-12 rounded-xl bg-slate-700"></div>
+                    </div>
+                </div>
+                <div
+                    class="absolute -bottom-6 -right-6 rotate-6 rounded-3xl bg-purple-600/20 border border-purple-500/30 p-4 md:p-6 backdrop-blur-sm">
+                    <p class="text-sm md:text-base font-semibold">Suggerimenti IA ✨</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="max-w-6xl mx-auto px-4 py-16 md:py-20">
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="p-6 rounded-3xl bg-slate-800/70 border border-slate-700">
+                <div class="text-2xl">🧠</div>
+                <h3 class="mt-3 text-xl font-bold">Playlist dal tuo mood</h3>
+                <p class="mt-2 text-slate-300">Scrivi “chill per studiare” o “pompaggio per la gym”: l’IA capisce e
+                    crea.</p>
+            </div>
+            <div class="p-6 rounded-3xl bg-slate-800/70 border border-slate-700">
+                <div class="text-2xl">🔗</div>
+                <h3 class="mt-3 text-xl font-bold">Cross‑platform</h3>
+                <p class="mt-2 text-slate-300">Esporta su Spotify, YouTube e altro (roadmap). Inizia su web, continua
+                    ovunque.</p>
+            </div>
+            <div class="p-6 rounded-3xl bg-slate-800/70 border border-slate-700">
+                <div class="text-2xl">🔒</div>
+                <h3 class="mt-3 text-xl font-bold">Privacy‑first</h3>
+                <p class="mt-2 text-slate-300">Registrazione light, controllo totale dei tuoi dati. Niente tracciamenti
+                    invadenti.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="max-w-6xl mx-auto px-4 py-10">
+        <div class="grid md:grid-cols-3 gap-6 text-slate-200">
+            <figure class="rounded-3xl bg-slate-800/70 border border-slate-700 p-6">
+                <blockquote>“In 30 secondi ho una playlist perfetta per studiare. Troppo comoda.”</blockquote>
+                <figcaption class="mt-3 text-sm text-slate-400">– Beta tester</figcaption>
+            </figure>
+            <figure class="rounded-3xl bg-slate-800/70 border border-slate-700 p-6">
+                <blockquote>“Suggerimenti davvero azzeccati. Sembra mi conosca.”</blockquote>
+                <figcaption class="mt-3 text-sm text-slate-400">– Creator IG</figcaption>
+            </figure>
+            <figure class="rounded-3xl bg-slate-800/70 border border-slate-700 p-6">
+                <blockquote>“UI pulita, immediata. La uso ogni giorno.”</blockquote>
+                <figcaption class="mt-3 text-sm text-slate-400">– Studente</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-4xl mx-auto px-4 py-16">
+        <h2 class="text-2xl font-extrabold">Domande frequenti</h2>
+        <div class="mt-6 space-y-4">
+            <details class="group rounded-2xl bg-slate-800/70 border border-slate-700 p-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+                    Quanto costa?
+                    <span class="transition group-open:rotate-45 text-purple-300">+</span>
+                </summary>
+                <p class="mt-3 text-slate-300">Durante la beta: gratis. Al lancio ci sarà un piano gratuito e uno
+                    premium low‑cost.</p>
+            </details>
+            <details class="group rounded-2xl bg-slate-800/70 border border-slate-700 p-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+                    Serve un account Spotify?
+                    <span class="transition group-open:rotate-45 text-purple-300">+</span>
+                </summary>
+                <p class="mt-3 text-slate-300">No per usare l’app web. Per esportare su Spotify sì (funzione in
+                    roadmap).</p>
+            </details>
+            <details class="group rounded-2xl bg-slate-800/70 border border-slate-700 p-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+                    L’IA userà i miei dati?
+                    <span class="transition group-open:rotate-45 text-purple-300">+</span>
+                </summary>
+                <p class="mt-3 text-slate-300">Solo ciò che serve a generare la playlist. Niente vendita a terzi. Puoi
+                    cancellare tutto quando vuoi.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/60">
+        <div
+            class="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <p>© <span id="year"></span> Playlist Manager AI. Tutti i diritti riservati.</p>
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:text-white">Privacy</a>
+                <a href="#" class="hover:text-white">Termini</a>
+                <a href="#signup"
+                    class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold">Partecipa
+                    alla Beta</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // dynamic year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // simple Formspree handler (replace action with your endpoint ID)
+        const form = document.getElementById('signupForm');
+        const btn = document.getElementById('signupButton');
+        const msg = document.getElementById('signupMsg');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            msg.textContent = '';
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+            try {
+                const formData = new FormData(form);
+                const resp = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: formData
+                });
+                if (resp.ok) {
+                    msg.textContent = '✅ Iscrizione inviata! Controlla la tua email.';
+                    msg.className = 'mt-3 text-sm text-green-400';
+                    form.reset();
+                } else {
+                    msg.textContent = '😅 Ops, qualcosa non va. Riprova tra poco.';
+                    msg.className = 'mt-3 text-sm text-rose-400';
+                }
+            } catch (err) {
+                msg.textContent = '😅 Ops, qualcosa non va. Riprova tra poco.';
+                msg.className = 'mt-3 text-sm text-rose-400';
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
+            }
+        });
+    </script>
+
+    <!-- Analytics (opzionale): sostituisci G-XXXX con il tuo ID
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-XXXX');
+  </script> -->
+</body>
+
+</html>
